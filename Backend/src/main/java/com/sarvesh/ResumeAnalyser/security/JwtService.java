@@ -37,7 +37,6 @@ public class JwtService {
         byte[] keyBytes = secretKey.getBytes();
         return Keys.hmacShaKeyFor(keyBytes);
     }
-
     public String generateToken(String email) {
         return Jwts.builder()
                             .subject(email)
