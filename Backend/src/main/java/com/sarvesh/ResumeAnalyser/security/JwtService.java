@@ -13,6 +13,18 @@ import io.jsonwebtoken.security.Keys;
 public class JwtService {
     @Value("${jwt.secret}")
     private String secretKey;
+    public String generateToken(String email) {
+        return Jwts.builder()
+                            .subject(email)
+                            .issuedAt(new Date())
+                            .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
+                            .signWith(getSigningKey())
+                            .compact();
+    }
+    private Key getSigningKey() {
+        byte[] keyBytes = secretKey.getBytes();
+        return Keys.hmacShaKeyFor(keyBytes);
+    }
     public String extractEmail(String token) {
         return Jwts.parser()
                 .verifyWith((SecretKey) getSigningKey())
@@ -32,17 +44,5 @@ public class JwtService {
     }
     public boolean isTokenValid(String token, String email) {
         return extractEmail(token).equals(email) && !isTokenExpired(token);
-    }
-    private Key getSigningKey() {
-        byte[] keyBytes = secretKey.getBytes();
-        return Keys.hmacShaKeyFor(keyBytes);
-    }
-    public String generateToken(String email) {
-        return Jwts.builder()
-                            .subject(email)
-                            .issuedAt(new Date())
-                            .expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 60 * 24))
-                            .signWith(getSigningKey())
-                            .compact();
     }
 }
