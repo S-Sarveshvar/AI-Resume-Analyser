@@ -44,7 +44,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 }
             }
         } catch (Exception e) {
-            // Invalid or unparseable token headers should fall back to unauthenticated cleanly
+            System.out.println(e);
         }
         filterChain.doFilter(request, response);
     }
